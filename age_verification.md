@@ -201,7 +201,7 @@ data from VMC: [14h, 01h]
 // DRAVS
 data from VMC: [17h, ffh, 06h, 06h, 00h, 44h, 52h, 41h, 56h, 53h]
 // DRAVS response(age approved)
-Sending cashless to VMC: [ffh, 06h, 07h, 9fh, 10h, 44h, 52h, 41h, 56h, 53h]
+Sending cashless to VMC: [ffh, 06h, 07h, 1eh, 20h, 44h, 52h, 41h, 56h, 53h]
 // Vend request
 data from VMC: [13h, 00h, 00h, 3ch, 00, 0bh]
 // Vend approved
@@ -209,6 +209,8 @@ Sending cashless to VMC: [05h, 00h, 3ch]
 // Vend success
 data from VMC: [13h, 02h, 00h, 0bh]
 ```
+
+**NOTE:** Only bit b4 of the first DRAVS feature byte ("customer is allowed to buy") decides whether the age is approved. A denied age verification is answered with both feature bytes set to `00h`. The other bits, especially the ident media bits in the second feature byte, are informational and may change between software versions.
 
 ## Screenshots
 
